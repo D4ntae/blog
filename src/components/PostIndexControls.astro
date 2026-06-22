@@ -1,0 +1,60 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<div class="post-index-controls" data-post-controls>
+  <div class="post-index-control">
+    <label for="post-sort">Sort</label>
+    <select id="post-sort" data-post-sort>
+      <option value="date-desc">Newest</option>
+      <option value="date-asc">Oldest</option>
+    </select>
+  </div>
+
+  {tags.length > 0 && (
+    <div class="post-index-control">
+      <label for="post-tag">Tag</label>
+      <select id="post-tag" data-post-tag>
+        <option value="all">All</option>
+        {tags.map(tag => <option value={tag.toLowerCase()}>{tag}</option>)}
+      </select>
+    </div>
+  )}
+</div>
+
+<script>
+  const controls = document.querySelector('[data-post-controls]');
+  const postList = document.querySelector('[data-post-list]');
+
+  if (controls instanceof HTMLElement && postList instanceof HTMLElement) {
+    const sortSelect = controls.querySelector('[data-post-sort]');
+    const tagSelect = controls.querySelector('[data-post-tag]');
+    const posts = [...postList.querySelectorAll('.post-card')];
+
+    const applyFilters = () => {
+      const sortDirection = sortSelect instanceof HTMLSelectElement ? sortSelect.value : 'date-desc';
+      const activeTag = tagSelect instanceof HTMLSelectElement ? tagSelect.value : 'all';
+
+      posts
+        .sort((a, b) => {
+          const aTime = Number((a as HTMLElement).dataset.date ?? 0);
+          const bTime = Number((b as HTMLElement).dataset.date ?? 0);
+          return sortDirection === 'date-asc' ? aTime - bTime : bTime - aTime;
+        })
+        .forEach(post => {
+          const postEl = post as HTMLElement;
+          const postTags = (postEl.dataset.tags ?? '').split('|').filter(Boolean);
+          const visible = activeTag === 'all' || postTags.includes(activeTag);
+          postEl.hidden = !visible;
+          postList.appendChild(postEl);
+        });
+    };
+
+    sortSelect?.addEventListener('change', applyFilters);
+    tagSelect?.addEventListener('change', applyFilters);
+  }
+</script>

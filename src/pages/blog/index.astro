@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import PostIndexControls from '../../components/PostIndexControls.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -13,21 +14,16 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
   <div class="container">
     <header class="page-header">
       <h1 class="page-header-title">Blog</h1>
-      <p class="page-header-desc">Longer-form thoughts on security, tooling, CTFs, and ideas worth sharing.</p>
       <div class="page-header-meta" aria-label="Blog index metadata">
         <span><strong>{posts.length}</strong> entries</span>
         <span><strong>{allTags.length}</strong> tags</span>
       </div>
     </header>
 
-    {allTags.length > 0 && (
-      <div class="tag-filter" aria-label="Topics covered">
-        {allTags.map(tag => <span class="tag">{tag}</span>)}
-      </div>
-    )}
+    {posts.length > 0 && <PostIndexControls tags={allTags} />}
 
     {posts.length > 0 ? (
-      <div class="post-list">
+      <div class="post-list" data-post-list>
         {posts.map(post => (
           <PostCard
             title={post.data.title}
@@ -44,12 +40,3 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
     )}
   </div>
 </BaseLayout>
-
-<style>
-  .tag-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 0 0 28px;
-  }
-</style>

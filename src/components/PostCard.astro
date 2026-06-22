@@ -20,7 +20,13 @@ const dateStr = date.toLocaleDateString('en-US', {
 });
 ---
 
-<a href={href} class="post-card" data-collection={collection}>
+<a
+  href={href}
+  class="post-card"
+  data-collection={collection}
+  data-date={date.valueOf()}
+  data-tags={tags.map(tag => tag.toLowerCase()).join('|')}
+>
   <div class="post-card-meta">
     {showBadge && <Badge variant={collection}>{collection}</Badge>}
     <time class="post-card-date" datetime={date.toISOString()}>{dateStr}</time>

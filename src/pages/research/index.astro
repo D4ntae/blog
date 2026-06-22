@@ -1,25 +1,29 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import PostIndexControls from '../../components/PostIndexControls.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('research', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 ---
 
 <BaseLayout title="Research" description="Vulnerability analysis, CTF writeups, and original security findings.">
   <div class="container">
     <header class="page-header">
       <h1 class="page-header-title">Research</h1>
-      <p class="page-header-desc">Vulnerability analysis, CTF writeups, and original security findings.</p>
       <div class="page-header-meta" aria-label="Research index metadata">
         <span><strong>{posts.length}</strong> reports</span>
-        <span>ordered by publication date</span>
+        <span><strong>{allTags.length}</strong> tags</span>
       </div>
     </header>
 
+    {posts.length > 0 && <PostIndexControls tags={allTags} />}
+
     {posts.length > 0 ? (
-      <div class="post-list">
+      <div class="post-list" data-post-list>
         {posts.map(post => (
           <PostCard
             title={post.data.title}
