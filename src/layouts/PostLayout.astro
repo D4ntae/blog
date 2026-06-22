@@ -6,7 +6,7 @@ interface Props {
   description: string;
   date: Date;
   tags: string[];
-  collection: 'blog' | 'research' | 'notes' | 'projects';
+  collection: 'blog' | 'research' | 'projects';
   readingTime?: string;
 }
 
@@ -21,7 +21,6 @@ const dateStr = date.toLocaleDateString('en-US', {
 const collectionLabels: Record<string, string> = {
   blog:     'Blog',
   research: 'Research',
-  notes:    'Notes',
   projects: 'Projects',
 };
 ---
@@ -73,7 +72,7 @@ const collectionLabels: Record<string, string> = {
     </article>
 
     <div class="post-footer">
-      <a href={`/${collection}`} class="post-back">← Back to {collectionLabels[collection]}</a>
+      <a href={`/${collection}`} class="post-back">Back to {collectionLabels[collection]}</a>
     </div>
   </div>
 </BaseLayout>

@@ -156,50 +156,14 @@ declare module 'astro:content' {
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
 };
-"notes": {
-"network/dns-enumeration.md": {
-	id: "network/dns-enumeration.md";
-  slug: "network/dns-enumeration";
+"notes": Record<string, {
+  id: string;
+  slug: string;
   body: string;
   collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-"network/nmap-quick-reference.md": {
-	id: "network/nmap-quick-reference.md";
-  slug: "network/nmap-quick-reference";
-  body: string;
-  collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-"network/port-scanning.md": {
-	id: "network/port-scanning.md";
-  slug: "network/port-scanning";
-  body: string;
-  collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-"recon/osint-tools.md": {
-	id: "recon/osint-tools.md";
-  slug: "recon/osint-tools";
-  body: string;
-  collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-"web/sql-injection.md": {
-	id: "web/sql-injection.md";
-  slug: "web/sql-injection";
-  body: string;
-  collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-"web/xss.md": {
-	id: "web/xss.md";
-  slug: "web/xss";
-  body: string;
-  collection: "notes";
-  data: InferEntrySchema<"notes">
-} & { render(): Render[".md"] };
-};
+  data: any;
+  render(): Render[".md"];
+}>;
 "projects": {
 "recon-toolkit.md": {
 	id: "recon-toolkit.md";

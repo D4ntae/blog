@@ -5,15 +5,17 @@ import { getCollection } from 'astro:content';
 
 const allBlog     = await getCollection('blog',     ({ data }) => !data.draft);
 const allResearch = await getCollection('research', ({ data }) => !data.draft);
-const allNotes    = await getCollection('notes',    ({ data }) => !data.draft);
 
 const allPosts = [
   ...allBlog    .map(p => ({ ...p, collection: 'blog'     as const })),
   ...allResearch.map(p => ({ ...p, collection: 'research' as const })),
-  ...allNotes   .map(p => ({ ...p, collection: 'notes'    as const })),
 ]
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 5);
+
+const focusPosts = [...allResearch]
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout title="Danko Delimar">
@@ -23,11 +25,9 @@ const allPosts = [
     <div class="container">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="hero-eyebrow">dantae.dev</p>
           <h1 class="hero-name">Dantae</h1>
           <p class="hero-tagline">
-            Security research, tooling, and field notes. I write about vulnerabilities,
-            reconnaissance workflows, CTFs, and the small utilities that make investigations easier.
+          Security notes, writeups, tools and stuff.
           </p>
           <nav class="hero-actions" aria-label="Social links">
             <a href="https://github.com/D4ntae" class="hero-action hero-action-primary" target="_blank" rel="noopener" aria-label="GitHub">
@@ -57,23 +57,21 @@ const allPosts = [
           </nav>
         </div>
 
-        <aside class="focus-panel" aria-label="Current focus">
-          <p class="focus-kicker">current focus</p>
+        {focusPosts.length > 0 && (
+        <aside class="focus-panel" aria-label="Recent work">
+          <p class="focus-kicker">recent work</p>
           <ul class="focus-list" role="list">
-            <li>
-              <span class="focus-index">01</span>
-              <span>web vulnerability research</span>
-            </li>
-            <li>
-              <span class="focus-index">02</span>
-              <span>recon automation &amp; tooling</span>
-            </li>
-            <li>
-              <span class="focus-index">03</span>
-              <span>practical security notes</span>
-            </li>
+            {focusPosts.map(post => (
+              <li>
+                <a href={`/${post.collection}/${post.slug}`} class={`focus-link focus-link--${post.collection}`}>
+                  <span class="focus-dot" aria-hidden="true"></span>
+                  <span class="focus-title">{post.data.title}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </aside>
+        )}
       </div>
     </div>
   </section>
@@ -81,9 +79,7 @@ const allPosts = [
   <!-- Recent posts -->
   <section class="home-recent" aria-labelledby="recent-heading">
     <div class="container">
-      <div class="home-section-header">
-        <h2 id="recent-heading" class="home-section-title">Research archive</h2>
-      </div>
+      <h2 id="recent-heading" class="home-section-title">Archive</h2>
       <div class="post-list">
         {allPosts.map(post => (
           <PostCard
@@ -93,9 +89,12 @@ const allPosts = [
             tags={post.data.tags}
             href={`/${post.collection}/${post.slug}`}
             collection={post.collection}
+            showBadge={true}
           />
         ))}
       </div>
+      <p class="archive-more">Browse: <a href="/blog">Blog</a> · <a href="/research">Research</a></p>
+      <p class="subscribe-hint">Subscribe via <a href="/rss.xml">RSS</a> or <a href="mailto:danko.delimar@gmail.com">email</a>.</p>
     </div>
   </section>
 
@@ -118,48 +117,50 @@ const allPosts = [
     margin-bottom: 8px;
   }
 
-  .focus-kicker,
-  .home-section-label {
+  .focus-kicker {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.02em;
     text-transform: none;
     color: var(--text-3);
-  }
-
-  .focus-kicker {
     margin-bottom: 14px;
   }
 
   .focus-list {
     list-style: none;
     display: grid;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .focus-list li {
+  .focus-link {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 12px;
-    align-items: baseline;
-    color: var(--text-2);
-    font-size: 14px;
-    line-height: 1.5;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    text-decoration: none;
   }
 
-  .focus-index {
-    font-family: var(--font-mono);
-    color: var(--accent);
-    font-size: 11px;
+  .focus-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--border-2);
+    margin-top: 6px;
   }
+
+  .focus-link--research .focus-dot { background: var(--research); }
+  .focus-link--blog     .focus-dot { background: var(--accent); }
+
+  .focus-title {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+    transition: color var(--transition);
+  }
+
+  .focus-link:hover .focus-title { color: var(--text); }
 
   .home-recent {
     padding-bottom: 24px;
-  }
-
-  .home-section-header {
-    padding: 12px 0 16px;
-    margin-bottom: 12px;
   }
 
   .home-section-title {
@@ -169,7 +170,56 @@ const allPosts = [
     letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--text);
-    margin-top: 8px;
+    padding: 20px 0 28px;
+    text-wrap: balance;
+  }
+
+  .archive-more {
+    padding: 16px 0 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+  }
+
+  .archive-more a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+    margin: -8px -4px 0;
+    color: var(--text-2);
+    transition: color var(--transition);
+  }
+
+  .archive-more a:hover {
+    color: var(--accent);
+  }
+
+  .subscribe-hint {
+    padding: 4px 0 40px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: 0.04em;
+  }
+
+  .subscribe-hint a {
+    color: var(--text-2);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: color var(--transition), text-decoration-color var(--transition);
+  }
+
+  .subscribe-hint a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  @media (min-width: 769px) {
+    .hero-actions {
+      display: none;
+    }
   }
 
   @media (max-width: 760px) {

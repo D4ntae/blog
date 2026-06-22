@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = 'Security researcher and builder. Writing about infosec, tools, and everything in between.',
+  description = 'Security researcher and builder. Writing about vulnerabilities, reconnaissance, CTFs, and the tools that make investigations faster.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -22,7 +22,7 @@ const pathname = Astro.url.pathname;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="canonical" href={canonicalURL} />
 
     <title>{title === 'Danko Delimar' ? title : `${title} — Danko Delimar`}</title>
@@ -116,7 +116,10 @@ const pathname = Astro.url.pathname;
     <div class="content-wrapper">
       <!-- Mobile header: name + hamburger, hidden on desktop -->
       <header class="mobile-header">
-        <a href="/" class="mobile-logo" aria-label="Home">Dantae</a>
+        <div class="mobile-brand">
+          <a href="/" class="mobile-logo" aria-label="Home">Dantae</a>
+          <span class="mobile-tagline" aria-hidden="true">security researcher</span>
+        </div>
         <div class="mobile-actions">
           <ThemeToggle />
           <MobileNav pathname={pathname} />
@@ -190,11 +193,27 @@ const pathname = Astro.url.pathname;
     }
   }
 
+  .mobile-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+  }
+
   .mobile-logo {
     font-family: var(--font-serif);
     font-size: 22px;
     font-weight: 300;
     color: var(--text);
     letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .mobile-tagline {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 0.05em;
+    line-height: 1;
   }
 </style>

@@ -1,0 +1,16 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "src/layouts/BaseLayout.astro"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "reason": "Committed brand identity font — identity-preservation rule applies; established in PRODUCT.md init",
+        "createdAt": "2026-06-22T13:50:40.049Z"
+      }
+    ]
+  }
+}

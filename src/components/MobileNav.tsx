@@ -8,7 +8,6 @@ interface Props {
 const links = [
   { href: '/blog',     label: 'blog'     },
   { href: '/research', label: 'research' },
-  { href: '/notes',    label: 'notes'    },
   { href: '/projects', label: 'projects' },
 ];
 
@@ -17,7 +16,7 @@ export function MobileNav({ pathname }: Props) {
     <Sheet>
       <SheetTrigger asChild>
         <button
-          className="flex items-center justify-center w-8 h-8 text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
+          className="flex items-center justify-center w-11 h-11 -mr-1 text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
           aria-label="Open menu"
         >
           <Menu size={18} />
@@ -64,7 +63,7 @@ export function MobileNav({ pathname }: Props) {
           <div className="border-t border-[var(--border)] pt-5 mt-5">
             <div className="flex flex-col gap-2 mb-4">
               <a
-                href="https://github.com/dankodelimar"
+                href="https://github.com/D4ntae"
                 className="text-[11px] text-[var(--text-3)] tracking-[0.06em] hover:text-[var(--amber)] transition-colors"
                 target="_blank"
                 rel="noopener"

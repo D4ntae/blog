@@ -11,13 +11,6 @@ const postSchema = z.object({
 export const collections = {
   blog: defineCollection({ type: 'content', schema: postSchema }),
   research: defineCollection({ type: 'content', schema: postSchema }),
-  notes: defineCollection({
-    type: 'content',
-    schema: postSchema.extend({
-      parent: z.string().optional(),
-      order: z.number().default(0),
-    }),
-  }),
   projects: defineCollection({
     type: 'content',
     schema: postSchema.extend({
