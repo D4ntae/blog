@@ -22,7 +22,7 @@ export async function GET(context: { site?: URL }) {
       title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.date,
-      link: `/${entry.collection}/${entry.slug}/`,
+      link: `/${entry.collection}/${entry.id}/`,
       categories: [entry.collection, ...entry.data.tags],
     })),
     customData: '<language>en</language>',

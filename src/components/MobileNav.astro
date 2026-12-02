@@ -4,7 +4,6 @@ const pathname = Astro.props.pathname as string;
 const links = [
   { href: '/blog',     label: 'blog'     },
   { href: '/research', label: 'research' },
-  { href: '/notes',    label: 'notes'    },
   { href: '/projects', label: 'projects' },
 ];
 
@@ -46,7 +45,7 @@ const year = new Date().getFullYear();
     <div class="drawer-footer">
       <div class="drawer-links">
         <a href="https://github.com/D4ntae" class="drawer-ext-link" target="_blank" rel="noopener">github ↗</a>
-        <a href="mailto:danko.delimar@gmail.com" class="drawer-ext-link">email</a>
+        <a href="mailto:contact@dantae.dev" class="drawer-ext-link">email</a>
         <a href="/rss.xml" class="drawer-ext-link">rss</a>
       </div>
       <p class="drawer-copy">© {year} Danko Delimar</p>

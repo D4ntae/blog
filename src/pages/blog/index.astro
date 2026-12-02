@@ -30,7 +30,7 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
             description={post.data.description}
             date={post.data.date}
             tags={post.data.tags}
-            href={`/blog/${post.slug}`}
+            href={`/blog/${post.id}`}
             collection="blog"
           />
         ))}

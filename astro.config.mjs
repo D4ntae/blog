@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
+import { unified } from '@astrojs/markdown-remark';
 import path from 'path';
+import rehypeImageFigures from './src/lib/rehype-image-figures.mjs';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -9,6 +10,7 @@ export default defineConfig({
   site: 'https://dantae.dev',
 
   markdown: {
+    processor: unified({ rehypePlugins: [rehypeImageFigures] }),
     shikiConfig: {
       theme: 'vitesse-dark',
       wrap: false,
@@ -18,7 +20,6 @@ export default defineConfig({
   integrations: [],
 
   vite: {
-    plugins: [tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

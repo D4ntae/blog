@@ -36,12 +36,12 @@ const focusPosts = [...allResearch]
                 <path d="M9 18c-4.51 2-5-2-7-2"/>
               </svg>
             </a>
-            <a href="https://twitter.com/dankodelimar" class="hero-action" target="_blank" rel="noopener" aria-label="X / Twitter">
+            <a href="https://x.com/dantaedev" class="hero-action" target="_blank" rel="noopener" aria-label="X / Twitter">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
-            <a href="mailto:danko.delimar@gmail.com" class="hero-action" aria-label="Email">
+            <a href="mailto:contact@dantae.dev" class="hero-action" aria-label="Email">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -63,7 +63,7 @@ const focusPosts = [...allResearch]
           <ul class="focus-list" role="list">
             {focusPosts.map(post => (
               <li>
-                <a href={`/${post.collection}/${post.slug}`} class={`focus-link focus-link--${post.collection}`}>
+                <a href={`/${post.collection}/${post.id}`} class={`focus-link focus-link--${post.collection}`}>
                   <span class="focus-dot" aria-hidden="true"></span>
                   <span class="focus-title">{post.data.title}</span>
                 </a>
@@ -87,7 +87,7 @@ const focusPosts = [...allResearch]
             description={post.data.description}
             date={post.data.date}
             tags={post.data.tags}
-            href={`/${post.collection}/${post.slug}`}
+            href={`/${post.collection}/${post.id}`}
             collection={post.collection}
             showBadge={true}
           />
