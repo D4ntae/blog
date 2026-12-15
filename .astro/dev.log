@@ -33,3 +33,9 @@
 {"message":"[200] /blog/tool-release-veles-0-1/ 89ms","label":null,"level":"info"}
 {"message":"[200] /blog/tool-release-veles-0-1 5ms","label":null,"level":"info"}
 {"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"Reloaded data from tool-release-veles-0-1.md","label":"glob-loader","level":"info"}
+{"message":"[200] /blog/tool-release-veles-0-1 81ms","label":null,"level":"info"}
+{"message":"Reloaded data from tool-release-veles-0-1.md","label":"glob-loader","level":"info"}
+{"message":"[200] /blog/tool-release-veles-0-1 9ms","label":null,"level":"info"}
+{"message":"The collection \"research\" does not exist or is empty. Please check your content config file for errors.","label":"content","level":"warn"}
+{"message":"[200] / 1254ms","label":null,"level":"info"}
